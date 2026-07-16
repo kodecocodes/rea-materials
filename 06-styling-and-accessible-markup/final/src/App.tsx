@@ -19,24 +19,26 @@ function App() {
   )
 
   return (
-    <main>
+    <>
       <PageHeader />
-      {featuredCourse !== undefined && (
-        <p className="featured-banner">
-          Featured: {featuredCourse.title}
-        </p>
-      )}
-      <section className="catalog">
-        {visibleCourses.map((course) => (
-          <CourseCard key={course.id} course={course} />
-        ))}
-      </section>
-      {visibleCourses.length === 0 && (
-        <p className="empty-note">
-          No courses match this level yet.
-        </p>
-      )}
-    </main>
+      <main>
+        {featuredCourse !== undefined && (
+          <p className="featured-banner">
+            Featured: {featuredCourse.title}
+          </p>
+        )}
+        <section className="catalog" aria-label="Course catalog">
+          {visibleCourses.map((course) => (
+            <CourseCard key={course.id} course={course} />
+          ))}
+        </section>
+        {visibleCourses.length === 0 && (
+          <p className="empty-note">
+            No courses match this level yet.
+          </p>
+        )}
+      </main>
+    </>
   )
 }
 

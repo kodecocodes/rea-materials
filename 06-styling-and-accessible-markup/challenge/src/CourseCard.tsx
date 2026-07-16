@@ -8,6 +8,11 @@ type CourseCardProps = {
 }
 
 function CourseCard({ course }: CourseCardProps) {
+  let meterWidth = 0
+  if (course.durationHours !== undefined) {
+    meterWidth = Math.min(course.durationHours * 8, 100)
+  }
+
   function noteFavoriteClick() {
     console.log('Favorites arrive in Chapter 8!')
   }
@@ -26,7 +31,7 @@ function CourseCard({ course }: CourseCardProps) {
         <div className="duration-meter" aria-hidden="true">
           <div
             className="duration-fill"
-            style={{ width: course.durationHours * 8 + '%' }}
+            style={{ width: meterWidth + '%' }}
           />
         </div>
       )}
