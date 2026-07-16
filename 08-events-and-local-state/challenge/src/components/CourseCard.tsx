@@ -21,10 +21,6 @@ function CourseCard({ course }: CourseCardProps) {
     setIsFavorite(!isFavorite)
   }
 
-  const favoriteLabel = isFavorite
-    ? 'Remove favorite'
-    : 'Add to favorites'
-
   function handleDetailsClick() {
     setDetailsVisible(!detailsVisible)
   }
@@ -37,12 +33,12 @@ function CourseCard({ course }: CourseCardProps) {
     <Card>
       <p className="category">{course.category}</p>
       <h2>{course.title}</h2>
+      <LevelBadge level={course.level} />
       {detailsVisible && (
         <>
           <p className="course-description">
             {course.description}
           </p>
-          <LevelBadge level={course.level} />
           <p className="duration">
             {course.durationHours !== undefined
               ? course.durationHours + ' hours'
@@ -58,19 +54,18 @@ function CourseCard({ course }: CourseCardProps) {
           )}
         </>
       )}
-      <Button
-        label={detailsLabel}
-        onClick={handleDetailsClick}
-        variant="ghost"
-        pressed={detailsVisible}
-      />
       {isFavorite && (
         <p className="favorite-note">One of your favorites</p>
       )}
       <Button
-        label={favoriteLabel}
+        label="Favorite"
         onClick={handleFavoriteClick}
         pressed={isFavorite}
+      />
+      <Button
+        label={detailsLabel}
+        onClick={handleDetailsClick}
+        variant="ghost"
       />
     </Card>
   )

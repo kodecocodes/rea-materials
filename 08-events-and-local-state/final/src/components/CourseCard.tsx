@@ -20,10 +20,6 @@ function CourseCard({ course }: CourseCardProps) {
     setIsFavorite(!isFavorite)
   }
 
-  const favoriteLabel = isFavorite
-    ? 'Remove favorite'
-    : 'Add to favorites'
-
   return (
     <Card>
       <p className="category">{course.category}</p>
@@ -47,7 +43,7 @@ function CourseCard({ course }: CourseCardProps) {
         <p className="favorite-note">One of your favorites</p>
       )}
       <Button
-        label={favoriteLabel}
+        label="Favorite"
         onClick={handleFavoriteClick}
         pressed={isFavorite}
       />
