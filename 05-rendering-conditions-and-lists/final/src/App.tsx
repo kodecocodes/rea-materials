@@ -1,0 +1,37 @@
+import './App.css'
+import PageHeader from './PageHeader.tsx'
+import CourseCard from './CourseCard.tsx'
+import { courses } from './courses.ts'
+import type { CourseLevel } from './courses.ts'
+
+const levelFilter: CourseLevel | 'All' = 'All'
+
+function App() {
+  let visibleCourses = courses
+  if (levelFilter !== 'All') {
+    visibleCourses = courses.filter(
+      (course) => course.level === levelFilter,
+    )
+  }
+
+  const featuredCourse = courses.find(
+    (course) => course.isFavorite,
+  )
+
+  return (
+    <main>
+      <PageHeader />
+      {featuredCourse !== undefined && (
+        <p>Featured: {featuredCourse.title}</p>
+      )}
+      {visibleCourses.map((course) => (
+        <CourseCard key={course.id} course={course} />
+      ))}
+      {visibleCourses.length === 0 && (
+        <p>No courses match this level yet.</p>
+      )}
+    </main>
+  )
+}
+
+export default App
