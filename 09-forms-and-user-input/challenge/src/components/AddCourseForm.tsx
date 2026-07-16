@@ -93,7 +93,7 @@ function AddCourseForm({ onAdd }: AddCourseFormProps) {
     const trimmedDuration = form.duration.trim()
     if (trimmedDuration !== '') {
       const hours = Number(trimmedDuration)
-      if (Number.isNaN(hours) || hours <= 0) {
+      if (!Number.isFinite(hours) || hours <= 0) {
         nextErrors.duration =
           'Duration must be a positive number of hours.'
       }

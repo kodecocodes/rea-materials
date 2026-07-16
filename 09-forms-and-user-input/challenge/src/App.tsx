@@ -15,7 +15,7 @@ function App() {
 
   let visibleCourses = courses
   if (levelFilter !== 'All') {
-    visibleCourses = visibleCourses.filter(
+    visibleCourses = courses.filter(
       (course) => course.level === levelFilter,
     )
   }
@@ -36,7 +36,9 @@ function App() {
   }
 
   let emptyMessage = 'No courses match this level yet.'
-  if (trimmedQuery !== '') {
+  if (courses.length === 0) {
+    emptyMessage = 'The catalog is empty — add a course below.'
+  } else if (trimmedQuery !== '') {
     emptyMessage = 'No courses match "' + query.trim() + '".'
   }
 
