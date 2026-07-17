@@ -11,6 +11,7 @@ import { learningPlanReducer } from './learningPlan.ts'
 import {
   loadFavoriteIds,
   loadLearningPlan,
+  loadPersonalCourses,
 } from './storage.ts'
 import type { Course, CourseLevel } from './types/course.ts'
 import type { LearningStatus } from './types/learning.ts'
@@ -20,7 +21,9 @@ const levelFilter: CourseLevel | 'All' = 'All'
 const initialFavoriteIds = ['react-basics', 'web-accessibility']
 
 function App() {
-  const [courses, setCourses] = useState(initialCourses)
+  const [personalCourses, setPersonalCourses] = useState(
+    loadPersonalCourses,
+  )
   const [favoriteIds, setFavoriteIds] = useState(() =>
     loadFavoriteIds(initialFavoriteIds),
   )
@@ -31,6 +34,15 @@ function App() {
   )
   const [query, setQuery] = useState('')
   const searchInputRef = useRef<HTMLInputElement>(null)
+
+  const courses = [...initialCourses, ...personalCourses]
+
+  useEffect(() => {
+    localStorage.setItem(
+      'learning-tracker-personal',
+      JSON.stringify(personalCourses),
+    )
+  }, [personalCourses])
 
   useEffect(() => {
     localStorage.setItem(
@@ -94,14 +106,14 @@ function App() {
     newCourse: Course,
     markAsFavorite: boolean,
   ) {
-    setCourses((current) => [...current, newCourse])
+    setPersonalCourses((current) => [...current, newCourse])
     if (markAsFavorite) {
       setFavoriteIds((current) => [...current, newCourse.id])
     }
   }
 
   function handleRemoveCourse(courseId: string) {
-    setCourses((current) =>
+    setPersonalCourses((current) =>
       current.filter((course) => course.id !== courseId),
     )
     setFavoriteIds((current) =>
