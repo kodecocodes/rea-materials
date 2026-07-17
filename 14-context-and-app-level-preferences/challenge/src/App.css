@@ -158,6 +158,7 @@ a:focus-visible {
 .button[aria-pressed='true'] {
   background: #16294d;
   border-color: #16294d;
+  color: #ffffff;
 }
 
 .button[aria-pressed='true']::before {
@@ -357,6 +358,31 @@ select:focus-visible {
   margin: 0;
   font-weight: 600;
   color: #8c2321;
+}
+
+:root[data-theme='dark'] .featured-banner {
+  color: #6a4a00;
+}
+
+:root[data-theme='dark'] .category {
+  color: var(--text-muted);
+}
+
+:root[data-theme='dark'] .button.ghost {
+  color: #9db9e8;
+  border-color: #9db9e8;
+}
+
+:root[data-theme='dark'] .field-error {
+  color: #f1959b;
+}
+
+:root[data-theme='dark'] .success-note {
+  color: #7fd39a;
+}
+
+:root[data-theme='dark'] .in-plan-note {
+  color: #9db9e8;
 }
 
 :root[data-density='compact'] .card {
