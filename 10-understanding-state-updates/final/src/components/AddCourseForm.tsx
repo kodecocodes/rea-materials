@@ -19,6 +19,11 @@ type FormErrors = {
   description?: string
 }
 
+type SubmitResult =
+  | { kind: 'idle' }
+  | { kind: 'invalid'; errors: FormErrors }
+  | { kind: 'added'; title: string }
+
 const emptyForm: CourseFormState = {
   title: '',
   description: '',
@@ -45,8 +50,12 @@ type AddCourseFormProps = {
 
 function AddCourseForm({ onAdd }: AddCourseFormProps) {
   const [form, setForm] = useState(emptyForm)
-  const [errors, setErrors] = useState<FormErrors>({})
-  const [lastAdded, setLastAdded] = useState<Course | null>(null)
+  const [result, setResult] = useState<SubmitResult>({
+    kind: 'idle',
+  })
+
+  const errors =
+    result.kind === 'invalid' ? result.errors : {}
 
   function handleTitleChange(
     event: ChangeEvent<HTMLInputElement>,
@@ -87,13 +96,11 @@ function AddCourseForm({ onAdd }: AddCourseFormProps) {
       nextErrors.description =
         'Describe the course in a sentence.'
     }
-    setErrors(nextErrors)
-
     const hasErrors =
       nextErrors.title !== undefined ||
       nextErrors.description !== undefined
     if (hasErrors) {
-      setLastAdded(null)
+      setResult({ kind: 'invalid', errors: nextErrors })
       return
     }
 
@@ -104,10 +111,11 @@ function AddCourseForm({ onAdd }: AddCourseFormProps) {
       category: form.category,
       level: form.level,
       isFavorite: form.isFavorite,
+      isPersonal: true,
     }
     onAdd(newCourse)
     setForm(emptyForm)
-    setLastAdded(newCourse)
+    setResult({ kind: 'added', title: newCourse.title })
   }
 
   return (
@@ -199,9 +207,9 @@ function AddCourseForm({ onAdd }: AddCourseFormProps) {
       <button type="submit" className="button primary">
         Add course
       </button>
-      {lastAdded !== null && (
+      {result.kind === 'added' && (
         <p className="success-note" role="status">
-          Added "{lastAdded.title}" to the catalog.
+          Added "{result.title}" to the catalog.
         </p>
       )}
     </form>

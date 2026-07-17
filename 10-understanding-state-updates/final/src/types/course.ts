@@ -12,5 +12,6 @@ export type Course = {
   category: CourseCategory
   level: CourseLevel
   durationHours?: number
+  isPersonal?: boolean
   isFavorite: boolean
 }

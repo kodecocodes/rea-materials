@@ -6,9 +6,10 @@ import type { Course } from '../types/course.ts'
 
 type CourseCardProps = {
   course: Course
+  onRemove: (courseId: string) => void
 }
 
-function CourseCard({ course }: CourseCardProps) {
+function CourseCard({ course, onRemove }: CourseCardProps) {
   const [isFavorite, setIsFavorite] = useState(course.isFavorite)
 
   let meterWidth = 0
@@ -47,6 +48,13 @@ function CourseCard({ course }: CourseCardProps) {
         onClick={handleFavoriteClick}
         pressed={isFavorite}
       />
+      {course.isPersonal && (
+        <Button
+          label="Remove from catalog"
+          variant="ghost"
+          onClick={() => onRemove(course.id)}
+        />
+      )}
     </Card>
   )
 }

@@ -5,9 +5,14 @@ import type { Course } from '../types/course.ts'
 type CourseListProps = {
   courses: Course[]
   emptyMessage: string
+  onRemoveCourse: (courseId: string) => void
 }
 
-function CourseList({ courses, emptyMessage }: CourseListProps) {
+function CourseList({
+  courses,
+  emptyMessage,
+  onRemoveCourse,
+}: CourseListProps) {
   if (courses.length === 0) {
     return (
       <EmptyState message={emptyMessage} />
@@ -17,7 +22,11 @@ function CourseList({ courses, emptyMessage }: CourseListProps) {
   return (
     <section className="catalog" aria-label="Course catalog">
       {courses.map((course) => (
-        <CourseCard key={course.id} course={course} />
+        <CourseCard
+          key={course.id}
+          course={course}
+          onRemove={onRemoveCourse}
+        />
       ))}
     </section>
   )

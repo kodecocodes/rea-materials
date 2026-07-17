@@ -35,6 +35,12 @@ function App() {
     setCourses((current) => [...current, newCourse])
   }
 
+  function handleRemoveCourse(courseId: string) {
+    setCourses((current) =>
+      current.filter((course) => course.id !== courseId),
+    )
+  }
+
   let emptyMessage = 'No courses match this level yet.'
   if (courses.length === 0) {
     emptyMessage = 'The catalog is empty — add a course below.'
@@ -59,6 +65,7 @@ function App() {
         <CourseList
           courses={visibleCourses}
           emptyMessage={emptyMessage}
+          onRemoveCourse={handleRemoveCourse}
         />
         <AddCourseForm onAdd={handleAddCourse} />
       </main>
