@@ -57,10 +57,17 @@ function AddCourseForm({ onAdd }: AddCourseFormProps) {
   const errors =
     result.kind === 'invalid' ? result.errors : {}
 
+  function updateForm(next: CourseFormState) {
+    setForm(next)
+    if (result.kind === 'added') {
+      setResult({ kind: 'idle' })
+    }
+  }
+
   function handleTitleChange(
     event: ChangeEvent<HTMLInputElement>,
   ) {
-    setForm({ ...form, title: event.target.value })
+    updateForm({ ...form, title: event.target.value })
   }
 
   function handleCategoryChange(
@@ -70,7 +77,7 @@ function AddCourseForm({ onAdd }: AddCourseFormProps) {
       (category) => category === event.target.value,
     )
     if (value !== undefined) {
-      setForm({ ...form, category: value })
+      updateForm({ ...form, category: value })
     }
   }
 
@@ -81,7 +88,7 @@ function AddCourseForm({ onAdd }: AddCourseFormProps) {
       (level) => level === event.target.value,
     )
     if (value !== undefined) {
-      setForm({ ...form, level: value })
+      updateForm({ ...form, level: value })
     }
   }
 
@@ -147,7 +154,7 @@ function AddCourseForm({ onAdd }: AddCourseFormProps) {
           rows={3}
           value={form.description}
           onChange={(event) =>
-            setForm({ ...form, description: event.target.value })
+            updateForm({ ...form, description: event.target.value })
           }
           aria-invalid={errors.description !== undefined}
           aria-describedby={
@@ -198,7 +205,7 @@ function AddCourseForm({ onAdd }: AddCourseFormProps) {
           type="checkbox"
           checked={form.isFavorite}
           onChange={(event) =>
-            setForm({ ...form, isFavorite: event.target.checked })
+            updateForm({ ...form, isFavorite: event.target.checked })
           }
         />
         Add to my favorites right away

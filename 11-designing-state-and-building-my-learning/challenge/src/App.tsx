@@ -45,14 +45,6 @@ function App() {
 
   const planIds = learningPlan.map((item) => item.courseId)
 
-  function handleToggleFavorite(courseId: string) {
-    setFavoriteIds((current) =>
-      current.includes(courseId)
-        ? current.filter((id) => id !== courseId)
-        : [...current, courseId],
-    )
-  }
-
   function handleAddCourse(
     newCourse: Course,
     markAsFavorite: boolean,
@@ -66,6 +58,18 @@ function App() {
   function handleRemoveCourse(courseId: string) {
     setCourses((current) =>
       current.filter((course) => course.id !== courseId),
+    )
+    setFavoriteIds((current) =>
+      current.filter((id) => id !== courseId),
+    )
+    dispatch({ type: 'remove', courseId })
+  }
+
+  function handleToggleFavorite(courseId: string) {
+    setFavoriteIds((current) =>
+      current.includes(courseId)
+        ? current.filter((id) => id !== courseId)
+        : [...current, courseId],
     )
   }
 

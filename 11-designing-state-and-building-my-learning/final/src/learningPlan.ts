@@ -10,6 +10,7 @@ export type LearningPlanAction =
       courseId: string
       status: LearningStatus
     }
+  | { type: 'remove'; courseId: string }
 
 export function learningPlanReducer(
   plan: LearningItem[],
@@ -33,6 +34,11 @@ export function learningPlanReducer(
         item.courseId === action.courseId
           ? { ...item, status: action.status }
           : item,
+      )
+    }
+    case 'remove': {
+      return plan.filter(
+        (item) => item.courseId !== action.courseId,
       )
     }
   }
