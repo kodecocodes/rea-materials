@@ -191,6 +191,7 @@ function App() {
           element={
             <CourseDetailsPage
               request={request}
+              onRetry={retry}
               courses={courses}
               favoriteIds={favoriteIds}
               planIds={planIds}

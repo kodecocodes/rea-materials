@@ -1,10 +1,12 @@
 import { Link } from 'react-router'
+import Button from '../components/Button.tsx'
 import CourseList from '../components/CourseList.tsx'
 import type { CoursesRequest } from '../hooks/useCourses.ts'
 import type { Course } from '../types/course.ts'
 
 type FavoritesPageProps = {
   request: CoursesRequest
+  onRetry: () => void
   courses: Course[]
   favoriteIds: string[]
   planIds: string[]
@@ -15,6 +17,7 @@ type FavoritesPageProps = {
 
 function FavoritesPage({
   request,
+  onRetry,
   courses,
   favoriteIds,
   planIds,
@@ -27,6 +30,15 @@ function FavoritesPage({
       <p className="loading-note" role="status">
         Loading courses…
       </p>
+    )
+  }
+
+  if (request.status === 'error') {
+    return (
+      <div className="error-note" role="alert">
+        <p>{request.message}</p>
+        <Button label="Try again" onClick={onRetry} />
+      </div>
     )
   }
 

@@ -6,6 +6,7 @@ import type { Course } from '../types/course.ts'
 
 type CourseDetailsPageProps = {
   request: CoursesRequest
+  onRetry: () => void
   courses: Course[]
   favoriteIds: string[]
   planIds: string[]
@@ -15,6 +16,7 @@ type CourseDetailsPageProps = {
 
 function CourseDetailsPage({
   request,
+  onRetry,
   courses,
   favoriteIds,
   planIds,
@@ -28,6 +30,15 @@ function CourseDetailsPage({
       <p className="loading-note" role="status">
         Loading courses…
       </p>
+    )
+  }
+
+  if (request.status === 'error') {
+    return (
+      <div className="error-note" role="alert">
+        <p>{request.message}</p>
+        <Button label="Try again" onClick={onRetry} />
+      </div>
     )
   }
 
