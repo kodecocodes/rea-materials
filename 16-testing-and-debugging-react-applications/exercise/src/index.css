@@ -1,0 +1,29 @@
+:root {
+  color-scheme: light;
+  --page-bg: #f4f6f8;
+  --text: #22272e;
+  --text-muted: #57606a;
+  --surface: #ffffff;
+  --border: #d8dee6;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --page-bg: #14181d;
+  --text: #e8ebef;
+  --text-muted: #9aa4b1;
+  --surface: #1d232b;
+  --border: #39424e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  background: var(--page-bg);
+  color: var(--text);
+  line-height: 1.5;
+}
